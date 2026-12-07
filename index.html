@@ -1,820 +1,326 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DARK HOUR // Mathys Leverrier (Luxorys-boop)</title>
-    <!-- Fonts Persona 3 Style -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700;800&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Une invitation pour toi</title>
+<meta name="description" content="Une petite question, juste pour toi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400;1,9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #230c1f;
+    --plum: #4a1840;
+    --wine: #7a2556;
+    --rose: #ff8fa3;
+    --apricot: #ffd2a8;
+    --paper: #fff3ee;
+    --muted: #e9c9d4;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: var(--sans);
+    color: var(--paper);
+    background:
+      radial-gradient(60rem 40rem at 50% 105%, #a23a62 0%, transparent 60%),
+      radial-gradient(40rem 30rem at 10% -10%, var(--wine) 0%, transparent 60%),
+      var(--night);
+    background-attachment: fixed;
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
 
-    <style>
-        :root {
-            --p3-bg-dark: #010814;
-            --p3-blue-deep: #03152d;
-            --p3-blue-mid: #003e7e;
-            --p3-cyan-bright: #00f0ff;
-            --p3-cyan-neon: #27f5d8;
-            --p3-yellow: #ffea00;
-            --p3-white: #ffffff;
-            --p3-text-dim: #92b5db;
-        }
+  /* Cœurs en fond */
+  .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .hearts span {
+    position: absolute; bottom: -2rem;
+    color: var(--rose); opacity: 0;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+    12% { opacity: .35; }
+    100% { transform: translateY(-110vh) rotate(12deg); opacity: 0; }
+  }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            user-select: none;
-        }
+  /* Carte */
+  .card {
+    position: relative; z-index: 1;
+    width: min(34rem, 100%);
+    padding: clamp(2rem, 6vw, 3.25rem) clamp(1.5rem, 6vw, 3rem);
+    border-radius: 2rem;
+    background: linear-gradient(160deg, rgba(255,243,238,.10), rgba(255,243,238,.03));
+    border: 1px solid rgba(255, 210, 168, .28);
+    box-shadow: 0 30px 80px -20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    text-align: center;
+    animation: arrive 1.1s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(24px) scale(.97); }
+    to { opacity: 1; transform: none; }
+  }
 
-        body {
-            background-color: var(--p3-bg-dark);
-            color: var(--p3-white);
-            font-family: 'JetBrains Mono', monospace;
-            overflow-x: hidden;
-            min-height: 100vh;
-        }
+  .seal {
+    width: 4.2rem; height: 4.2rem; margin: 0 auto 1.4rem;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9fb0, #c93a66 70%);
+    box-shadow: 0 10px 30px -8px rgba(255,100,140,.7);
+    animation: beat 2.4s ease-in-out infinite;
+  }
+  .seal svg { width: 1.9rem; height: 1.9rem; fill: var(--paper); }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    8% { transform: scale(1.1); }
+    16% { transform: scale(1); }
+    24% { transform: scale(1.07); }
+    32% { transform: scale(1); }
+  }
 
-        /* Dark Hour Background Canvas */
-        #p3-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 0;
-            pointer-events: none;
-        }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 8vw, 3.4rem);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; font-weight: 600; color: var(--apricot); }
+  .lead {
+    font-size: 1.1rem; line-height: 1.6;
+    color: var(--muted);
+    max-width: 30ch; margin: 0 auto 1.75rem;
+  }
+  .when {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .55rem 1.1rem;
+    border-radius: 999px;
+    background: rgba(255, 143, 163, .14);
+    border: 1px solid rgba(255, 143, 163, .35);
+    font-weight: 500; margin-bottom: 2.2rem;
+  }
 
-        /* Scanlines Overlay */
-        .scanlines {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%),
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
-            background-size: 100% 4px, 6px 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+  /* Boutons */
+  .actions {
+    position: relative;
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center; align-items: center;
+    min-height: 3.6rem;
+  }
+  button, .btn {
+    font: inherit; font-weight: 600; cursor: pointer;
+    border: 0; border-radius: 999px;
+    padding: .95rem 1.9rem;
+    text-decoration: none; display: inline-block;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .yes {
+    background: linear-gradient(135deg, #ff8fa3, #ff6b8b);
+    color: #3a0f2c; font-size: 1.05rem;
+    box-shadow: 0 12px 30px -10px rgba(255,107,139,.9);
+  }
+  .yes:hover { transform: translateY(-2px) scale(1.04); }
+  .no {
+    background: transparent; color: var(--muted);
+    border: 1px solid rgba(233,201,212,.4);
+  }
+  .no.run { position: fixed; z-index: 5; transition: left .25s ease, top .25s ease; }
+  button:focus-visible, .btn:focus-visible, .chip:focus-visible {
+    outline: 3px solid var(--apricot); outline-offset: 3px;
+  }
 
-        /* Giant Background Watermark Text */
-        .bg-watermark {
-            position: fixed;
-            bottom: -50px;
-            right: -20px;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 14vw;
-            color: rgba(0, 240, 255, 0.03);
-            white-space: nowrap;
-            z-index: 1;
-            pointer-events: none;
-            transform: rotate(-6deg);
-            line-height: 0.8;
-        }
+  /* Étape 2 */
+  .step[hidden] { display: none; }
+  .step { animation: arrive .7s cubic-bezier(.2,.8,.2,1) both; }
+  h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    margin: 0 0 .6rem; line-height: 1.15;
+  }
+  fieldset { border: 0; padding: 0; margin: 1.6rem 0 0; }
+  legend {
+    font-family: var(--serif); font-style: italic;
+    color: var(--apricot); font-size: 1.15rem; margin: 0 auto .8rem; padding: 0;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: inline-block; padding: .6rem 1.1rem; border-radius: 999px;
+    border: 1px solid rgba(255,210,168,.35);
+    background: rgba(255,255,255,.04);
+    cursor: pointer; transition: all .2s ease; font-weight: 500;
+  }
+  .chip input:checked + span {
+    background: var(--apricot); color: #3a0f2c; border-color: var(--apricot);
+  }
+  .chip input:focus-visible + span { outline: 3px solid var(--rose); outline-offset: 3px; }
+  .send { margin-top: 2rem; }
+  .small { margin-top: 1.2rem; font-size: .95rem; color: var(--muted); }
 
-        /* Layout Container */
-        .p3-wrapper {
-            position: relative;
-            z-index: 2;
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 1.5rem;
-        }
+  .confetti {
+    position: fixed; top: -1rem; z-index: 10; pointer-events: none;
+    animation: fall linear forwards;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: .9; } }
 
-        /* TOP HUD: Calendar / Moon Phase / Clock */
-        .top-hud {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 2rem;
-            position: relative;
-        }
-
-        .p3-logo-banner {
-            background: var(--p3-cyan-bright);
-            color: var(--p3-bg-dark);
-            padding: 0.6rem 2.5rem 0.6rem 1.5rem;
-            transform: skewX(-18deg) translateX(-10px);
-            box-shadow: 6px 6px 0px var(--p3-yellow);
-            border-right: 6px solid var(--p3-blue-mid);
-        }
-
-        .p3-logo-banner h1 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.5rem;
-            line-height: 0.9;
-            letter-spacing: 2px;
-            transform: skewX(18deg);
-        }
-
-        .p3-logo-banner span {
-            font-family: 'Teko', sans-serif;
-            font-size: 1.2rem;
-            display: block;
-            text-transform: uppercase;
-        }
-
-        /* P3 Clock / Moon Widget */
-        .moon-widget {
-            background: linear-gradient(135deg, var(--p3-blue-deep), var(--p3-bg-dark));
-            border: 2px solid var(--p3-cyan-bright);
-            padding: 0.6rem 1.2rem;
-            transform: skewX(-12deg);
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            box-shadow: -4px 4px 0px var(--p3-blue-mid);
-        }
-
-        .moon-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--p3-yellow);
-            box-shadow: 0 0 12px var(--p3-yellow);
-            position: relative;
-        }
-
-        .moon-icon::after {
-            content: '';
-            position: absolute;
-            top: 2px; right: 2px;
-            width: 30px; height: 30px;
-            border-radius: 50%;
-            background: var(--p3-blue-deep);
-        }
-
-        .date-text {
-            transform: skewX(12deg);
-            text-align: right;
-        }
-
-        .date-text .day {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.8rem;
-            color: var(--p3-yellow);
-            line-height: 1;
-        }
-
-        .date-text .phase {
-            font-size: 0.75rem;
-            color: var(--p3-cyan-bright);
-            letter-spacing: 1px;
-            font-weight: bold;
-        }
-
-        /* MAIN CONTENT GRID: Left Command Wheel + Right Screen */
-        .main-grid {
-            display: grid;
-            grid-template-columns: 300px 1fr;
-            gap: 2rem;
-            margin-top: 1rem;
-        }
-
-        /* Command Menu (Left Side) */
-        .command-menu {
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-        }
-
-        .cmd-btn {
-            background: linear-gradient(90deg, var(--p3-blue-deep) 0%, rgba(3, 21, 45, 0.4) 100%);
-            border: 2px solid var(--p3-cyan-bright);
-            color: var(--p3-white);
-            padding: 1rem 1.2rem;
-            font-family: 'Teko', sans-serif;
-            font-size: 1.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transform: skewX(-15deg);
-            cursor: pointer;
-            transition: all 0.15s ease-out;
-            position: relative;
-            text-align: left;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .cmd-btn span {
-            display: inline-block;
-            transform: skewX(15deg);
-        }
-
-        .cmd-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 0%; height: 100%;
-            background: var(--p3-cyan-bright);
-            z-index: -1;
-            transition: width 0.15s ease-out;
-        }
-
-        .cmd-btn:hover, .cmd-btn.active {
-            color: var(--p3-bg-dark);
-            border-color: var(--p3-yellow);
-            box-shadow: -6px 6px 0px var(--p3-yellow);
-            transform: skewX(-15deg) translateX(10px);
-        }
-
-        .cmd-btn:hover::before, .cmd-btn.active::before {
-            width: 100%;
-        }
-
-        .cmd-num {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.2rem;
-            opacity: 0.7;
-        }
-
-        /* Dialogue Box Component (P3 Dialogue Frame) */
-        .p3-dialogue-box {
-            background: linear-gradient(135deg, rgba(2, 19, 41, 0.95), rgba(1, 10, 24, 0.98));
-            border: 3px solid var(--p3-cyan-bright);
-            padding: 1.8rem;
-            position: relative;
-            transform: skewX(-4deg);
-            box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
-            margin-bottom: 2rem;
-        }
-
-        .dialogue-speaker {
-            position: absolute;
-            top: -18px;
-            left: 20px;
-            background: var(--p3-yellow);
-            color: #000;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.3rem;
-            padding: 0.2rem 1.2rem;
-            transform: skewX(4deg);
-            letter-spacing: 1px;
-            box-shadow: 3px 3px 0px var(--p3-blue-mid);
-        }
-
-        .dialogue-text {
-            font-size: 1.05rem;
-            line-height: 1.7;
-            color: #d0e8ff;
-            margin-top: 0.5rem;
-        }
-
-        .dialogue-cursor {
-            display: inline-block;
-            color: var(--p3-yellow);
-            margin-left: 0.5rem;
-            animation: pulseCursor 0.8s infinite alternate;
-        }
-
-        @keyframes pulseCursor {
-            0% { opacity: 0.2; transform: translateY(0); }
-            100% { opacity: 1; transform: translateY(4px); }
-        }
-
-        /* Stats & Radar Display */
-        .status-panel {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
-
-        .radar-box {
-            background: rgba(3, 21, 45, 0.8);
-            border: 2px solid var(--p3-cyan-bright);
-            padding: 1.2rem;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
-        }
-
-        .radar-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.5rem;
-            color: var(--p3-yellow);
-            margin-bottom: 0.8rem;
-            border-bottom: 1px dashed var(--p3-cyan-bright);
-            padding-bottom: 0.3rem;
-        }
-
-        .param-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0.6rem;
-            font-size: 0.85rem;
-        }
-
-        .param-label {
-            color: var(--p3-cyan-neon);
-            font-weight: bold;
-            width: 30px;
-        }
-
-        .param-bar-bg {
-            flex-grow: 1;
-            height: 10px;
-            background: #082042;
-            margin: 0 0.8rem;
-            border: 1px solid var(--p3-cyan-bright);
-            transform: skewX(-10deg);
-            overflow: hidden;
-        }
-
-        .param-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--p3-cyan-bright), var(--p3-yellow));
-        }
-
-        .param-val {
-            color: var(--p3-white);
-            font-weight: bold;
-            min-width: 45px;
-            text-align: right;
-        }
-
-        /* Social Link Cards (Experience) */
-        .slink-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
-        .slink-card {
-            background: linear-gradient(90deg, rgba(3, 21, 45, 0.9), rgba(1, 10, 24, 0.7));
-            border-left: 5px solid var(--p3-yellow);
-            border-top: 1px solid var(--p3-cyan-bright);
-            border-bottom: 1px solid var(--p3-cyan-bright);
-            border-right: 1px solid var(--p3-cyan-bright);
-            padding: 1.2rem;
-            transform: skewX(-3deg);
-            position: relative;
-        }
-
-        .slink-rank {
-            position: absolute;
-            top: 10px; right: 15px;
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.4rem;
-            color: var(--p3-yellow);
-        }
-
-        .slink-title {
-            font-family: 'Teko', sans-serif;
-            font-size: 1.8rem;
-            color: var(--p3-cyan-bright);
-            line-height: 1;
-        }
-
-        .slink-sub {
-            font-size: 0.85rem;
-            color: var(--p3-text-dim);
-            margin-bottom: 0.5rem;
-        }
-
-        /* Compendium Grid (Projects) */
-        .compendium-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .persona-card {
-            background: rgba(3, 21, 45, 0.9);
-            border: 2px solid var(--p3-cyan-bright);
-            padding: 1.2rem;
-            position: relative;
-            transition: all 0.2s ease;
-            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-        }
-
-        .persona-card:hover {
-            transform: translateY(-5deg);
-            border-color: var(--p3-yellow);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-        }
-
-        .arcana-tag {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 1.1rem;
-            color: var(--p3-yellow);
-            letter-spacing: 1px;
-        }
-
-        .repo-name {
-            font-family: 'Teko', sans-serif;
-            font-size: 1.8rem;
-            color: var(--p3-white);
-            line-height: 1.1;
-            margin-bottom: 0.4rem;
-        }
-
-        .repo-desc {
-            font-size: 0.85rem;
-            color: var(--p3-text-dim);
-            margin-bottom: 1rem;
-            line-height: 1.4;
-        }
-
-        .repo-btn {
-            display: inline-block;
-            background: var(--p3-cyan-bright);
-            color: var(--p3-bg-dark);
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 0.85rem;
-            padding: 0.4rem 1rem;
-            transform: skewX(-12deg);
-            transition: background 0.2s;
-        }
-
-        .repo-btn:hover {
-            background: var(--p3-yellow);
-        }
-
-        /* Velvet Room Box */
-        .velvet-container {
-            background: linear-gradient(180deg, #020d1f 0%, #081d3d 100%);
-            border: 3px double var(--p3-cyan-bright);
-            padding: 2rem;
-            text-align: center;
-            position: relative;
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.2);
-        }
-
-        .velvet-title {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.8rem;
-            color: var(--p3-cyan-neon);
-            letter-spacing: 2px;
-        }
-
-        .velvet-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin-top: 1.5rem;
-        }
-
-        .p3-action-btn {
-            background: var(--p3-blue-mid);
-            color: var(--p3-white);
-            border: 2px solid var(--p3-cyan-bright);
-            padding: 0.8rem 1.8rem;
-            font-family: 'Teko', sans-serif;
-            font-size: 1.5rem;
-            text-decoration: none;
-            transform: skewX(-12deg);
-            transition: all 0.2s;
-            display: inline-block;
-        }
-
-        .p3-action-btn:hover {
-            background: var(--p3-yellow);
-            color: var(--p3-bg-dark);
-            box-shadow: 0 0 15px var(--p3-yellow);
-        }
-
-        /* Hidden section helper */
-        .tab-content { display: none; }
-        .tab-content.active { display: block; animation: fadeInP3 0.25s ease-out; }
-
-        @keyframes fadeInP3 {
-            from { opacity: 0; transform: translateY(10px) skewX(-2deg); }
-            to { opacity: 1; transform: translateY(0) skewX(0deg); }
-        }
-
-        footer {
-            text-align: center;
-            padding: 2rem;
-            color: #406894;
-            font-size: 0.8rem;
-            margin-top: 3rem;
-            border-top: 1px solid rgba(0, 240, 255, 0.15);
-        }
-
-        @media (max-width: 850px) {
-            .main-grid { grid-template-columns: 1fr; }
-            .status-panel { grid-template-columns: 1fr; }
-            .command-menu { flex-direction: row; flex-wrap: wrap; }
-            .cmd-btn { flex: 1 1 45%; font-size: 1.4rem; }
-        }
-    </style>
+  @media (prefers-reduced-motion: reduce) {
+    .hearts, .confetti { display: none; }
+    .seal, .card, .step { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
 </head>
 <body>
 
-    <canvas id="p3-canvas"></canvas>
-    <div class="scanlines"></div>
-    <div class="bg-watermark">DARK HOUR SYSTEM</div>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
 
-    <div class="p3-wrapper">
-        
-        <!-- TOP HUD -->
-        <div class="top-hud">
-            <div class="p3-logo-banner">
-                <span>SYSTEM COMMAND // PORTFOLIO</span>
-                <h1>MATHYS LEVERRIER</h1>
-            </div>
+<main class="card">
 
-            <div class="moon-widget">
-                <div class="moon-icon"></div>
-                <div class="date-text">
-                    <div class="day">4/11 TUE</div>
-                    <div class="phase">FULL MOON // DARK HOUR</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- MAIN CONTENT AREA -->
-        <div class="main-grid">
-            
-            <!-- LEFT COMMAND WHEEL MENU -->
-            <div class="command-menu">
-                <button class="cmd-btn active" onclick="switchTab('status', this)">
-                    <span>01. STATUS</span>
-                    <span class="cmd-num">ANALYSIS</span>
-                </button>
-                <button class="cmd-btn" onclick="switchTab('slinks', this)">
-                    <span>02. S.LINK</span>
-                    <span class="cmd-num">EXP</span>
-                </button>
-                <button class="cmd-btn" onclick="switchTab('compendium', this)">
-                    <span>03. COMPENDIUM</span>
-                    <span class="cmd-num">REPOS</span>
-                </button>
-                <button class="cmd-btn" onclick="switchTab('tactics', this)">
-                    <span>04. TACTICS</span>
-                    <span class="cmd-num">SKILLS</span>
-                </button>
-                <button class="cmd-btn" onclick="switchTab('velvet', this)">
-                    <span>05. VELVET ROOM</span>
-                    <span class="cmd-num">CONTRACT</span>
-                </button>
-            </div>
-
-            <!-- RIGHT DISPLAY SCREEN -->
-            <div class="display-screen">
-
-                <!-- TAB 1: STATUS / PROFILE -->
-                <div id="tab-status" class="tab-content active">
-                    <div class="p3-dialogue-box">
-                        <div class="dialogue-speaker">MATHYS LEVERRIER</div>
-                        <p class="dialogue-text">
-                            "Étudiant en Master ISA (IA & Cloud) à l'Université de Tours. Spécialisé dans le développement Backend, les architectures cloud distribuées (AWS / Azure) et la gestion de projets informatiques."<span class="dialogue-cursor">▼</span>
-                        </p>
-                    </div>
-
-                    <div class="status-panel">
-                        <div class="radar-box">
-                            <div class="radar-title">SYSTEM PARAMETERS</div>
-                            <div class="param-row">
-                                <span class="param-label">ST</span>
-                                <span style="font-size:0.75rem; color:#80a8d0;">Backend (Java/.NET/Py)</span>
-                                <div class="param-bar-bg"><div class="param-bar-fill" style="width: 92%;"></div></div>
-                                <span class="param-val">92</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">MA</span>
-                                <span style="font-size:0.75rem; color:#80a8d0;">IA & NLP (Scraping)</span>
-                                <div class="param-bar-bg"><div class="param-bar-fill" style="width: 88%;"></div></div>
-                                <span class="param-val">88</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">EN</span>
-                                <span style="font-size:0.75rem; color:#80a8d0;">Cloud & DevOps (AWS/Azure)</span>
-                                <div class="param-bar-bg"><div class="param-bar-fill" style="width: 85%;"></div></div>
-                                <span class="param-val">85</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">AG</span>
-                                <span style="font-size:0.75rem; color:#80a8d0;">Fullstack & React/Remix</span>
-                                <div class="param-bar-bg"><div class="param-bar-fill" style="width: 80%;"></div></div>
-                                <span class="param-val">80</span>
-                            </div>
-                            <div class="param-row">
-                                <span class="param-label">LU</span>
-                                <span style="font-size:0.75rem; color:#80a8d0;">Agile, SCRUM & Tests</span>
-                                <div class="param-bar-bg"><div class="param-bar-fill" style="width: 90%;"></div></div>
-                                <span class="param-val">90</span>
-                            </div>
-                        </div>
-
-                        <div class="radar-box">
-                            <div class="radar-title">CHARACTER OVERVIEW</div>
-                            <p style="font-size:0.85rem; line-height:1.6; color:#a0c8f0;">
-                                &bull; <strong style="color:var(--p3-yellow);">FORMATION:</strong> Master ISA (IA & Cloud) - Univ. Tours<br>
-                                &bull; <strong style="color:var(--p3-yellow);">LANGUE:</strong> Anglais C1 (Toeic)<br>
-                                &bull; <strong style="color:var(--p3-yellow);">QUALITÉS:</strong> Rigoureux, Curieux, Persévérant<br>
-                                &bull; <strong style="color:var(--p3-yellow);">PERMIS:</strong> Permis B & Véhiculé<br>
-                                &bull; <strong style="color:var(--p3-yellow);">STATUS:</strong> GitHub Pro / Luxorys-boop
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 2: S.LINK / EXPERIENCES -->
-                <div id="tab-slinks" class="tab-content">
-                    <div class="slink-grid">
-                        <div class="slink-card">
-                            <div class="slink-rank">RANK MAX // CHARIOT</div>
-                            <div class="slink-title">CGI TOURS &bull; STAGIAIRE BACKEND & CLOUD</div>
-                            <div class="slink-sub">Avril - Août 2026 | Tours, France</div>
-                            <p style="font-size:0.88rem; color:#c0d8f0; line-height:1.5;">
-                                Correction d'anomalies sur backend .NET/Azure (projet 3CA BTP). Développement de fonctionnalités, migration vers Remix/Vite, conteneurisation Docker, déploiement ArgoCD et résolution de vulnérabilités (CVE) sur le projet ADEME.
-                            </p>
-                        </div>
-
-                        <div class="slink-card">
-                            <div class="slink-rank">RANK MAX // HERMIT</div>
-                            <div class="slink-title">LIFAT &bull; CONCEPTION D'AGENT IA (SCRAPING/NLP)</div>
-                            <div class="slink-sub">Laboratoire d'Informatique Fondamentale de Tours</div>
-                            <p style="font-size:0.88rem; color:#c0d8f0; line-height:1.5;">
-                                Conception d'un Agent IA autonome de Crawling/Scraping pour la collecte et la désambiguïsation automatisée de données d'étudiants post-études via du Traitement Automatique du Langage (NLP).
-                            </p>
-                        </div>
-
-                        <div class="slink-card">
-                            <div class="slink-rank">RANK MAX // EMPEROR</div>
-                            <div class="slink-title">CHRU DE TOURS &bull; CHEF DE PROJET FULLSTACK</div>
-                            <div class="slink-sub">Projet de fin de Licence Informatique</div>
-                            <p style="font-size:0.88rem; color:#c0d8f0; line-height:1.5;">
-                                Pilotage en méthode Agile/SCRUM d'une équipe pour le développement d'une application FullStack (J2EE & React) de gestion centralisée des emplois du temps du personnel hospitalier.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 3: COMPENDIUM / PROJECTS -->
-                <div id="tab-compendium" class="tab-content">
-                    <div class="compendium-grid">
-                        <div class="persona-card">
-                            <div class="arcana-tag">ARCANA I // JUSTICE</div>
-                            <div class="repo-name">DetectorFraudSystem</div>
-                            <p class="repo-desc">Système de détection de fraudes basé sur du Machine Learning, classification et analyse statistique.</p>
-                            <a href="https://github.com/Luxorys-boop/DetectorFraudSystem" target="_blank" class="repo-btn">SUMMON REPO &rarr;</a>
-                        </div>
-
-                        <div class="persona-card">
-                            <div class="arcana-tag">ARCANA II // EMPRESS</div>
-                            <div class="repo-name">ProjetHospitalier</div>
-                            <p class="repo-desc">Application web fullstack de planification horaire pour le personnel du CHRU de Tours.</p>
-                            <a href="https://github.com/Luxorys-boop/ProjetHospitalier" target="_blank" class="repo-btn">SUMMON REPO &rarr;</a>
-                        </div>
-
-                        <div class="persona-card">
-                            <div class="arcana-tag">ARCANA III // STRENGTH</div>
-                            <div class="repo-name">ProjetProgrammeSportif</div>
-                            <p class="repo-desc">Application orientée objet Java/JavaFX pour le suivi et la personnalisation de programmes sportifs.</p>
-                            <a href="https://github.com/Luxorys-boop/ProjetProgrammeSportif" target="_blank" class="repo-btn">SUMMON REPO &rarr;</a>
-                        </div>
-
-                        <div class="persona-card">
-                            <div class="arcana-tag">ARCANA IV // MAGICIEN</div>
-                            <div class="repo-name">Minecraft_Retreiver_Project</div>
-                            <p class="repo-desc">Utilitaire de récupération et d'analyse de données système écrit en Java.</p>
-                            <a href="https://github.com/Luxorys-boop/Minecraft_Retreiver_Project" target="_blank" class="repo-btn">SUMMON REPO &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 4: TACTICS / SKILLS -->
-                <div id="tab-tactics" class="tab-content">
-                    <div class="slink-grid">
-                        <div class="slink-card">
-                            <div class="slink-title" style="color:var(--p3-yellow);">LANGAGES & FRAMEWORKS</div>
-                            <p style="color:#d0e8ff; margin-top:0.5rem; font-size:0.9rem;">
-                                Java (Orienté Objet, JavaFX, J2EE, Spring), Python (PyTorch, TensorFlow, Scikit-learn, Pandas), C/C++, .NET, JavaScript/NodeJS, Remix, React, Scala, OCaml, PHP.
-                            </p>
-                        </div>
-                        <div class="slink-card">
-                            <div class="slink-title" style="color:var(--p3-yellow);">CLOUD & INFRASTRUCTURE</div>
-                            <p style="color:#d0e8ff; margin-top:0.5rem; font-size:0.9rem;">
-                                AWS (Certifications & Migration), Microsoft Azure, Google Cloud, Docker, Kubernetes, ArgoCD, CI/CD (GitHub Actions, GitLab CI), Linux Bash, Réseaux (VPC, Cisco, BGP, OSPF).
-                            </p>
-                        </div>
-                        <div class="slink-card">
-                            <div class="slink-title" style="color:var(--p3-yellow);">BASES DE DONNÉES & METHODES</div>
-                            <p style="color:#d0e8ff; margin-top:0.5rem; font-size:0.9rem;">
-                                SQL (PostgreSQL, MySQL, MariaDB, Amazon RDS), NoSQL (MongoDB, Neo4j, Apache HBase, DynamoDB), Méthodes Agiles, SCRUM, UML, Design Patterns, SOLID.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TAB 5: VELVET ROOM / CONTACT -->
-                <div id="tab-velvet" class="tab-content">
-                    <div class="velvet-container">
-                        <div class="velvet-title">THE VELVET ROOM</div>
-                        <p style="color:#a0c8f0; font-size:1.05rem; margin-top:0.5rem;">
-                            "Bienvenue dans le Velvet Room du code. Signons un contrat pour vos prochains projets Cloud, IA ou Software."
-                        </p>
-
-                        <div class="velvet-links">
-                            <a href="mailto:mathys.perso@outlook.fr" class="p3-action-btn">
-                                <span>EMAIL: MATHYS.PERSO@OUTLOOK.FR</span>
-                            </a>
-                            <a href="https://github.com/Luxorys-boop" target="_blank" class="p3-action-btn">
-                                <span>GITHUB: LUXORYS-BOOP</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-        <footer>
-            <p>PERSONA 3 RELOAD INSPIRED INTERFACE &bull; MATHYS LEVERRIER (LUXORYS-BOOP) &bull; 2026</p>
-        </footer>
-
+  <!-- Étape 1 : la question -->
+  <section class="step" id="ask">
+    <div class="seal" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C.8 8.3 2.7 4.5 6.4 4.5c2.1 0 3.8 1.1 5.6 3.2 1.8-2.1 3.5-3.2 5.6-3.2 3.700 0 5.600 3.800 4 7.200C19.500 16.400 12 21 12 21z"/></svg>
     </div>
+    <h1>Mon cœur, j’ai une <em>question</em> pour toi…</h1>
+    <p class="lead">Une balade, un café, un rire, un moment rien qu’à nous deux. Je t’invite à un rendez-vous.</p>
+    <div class="when">
+      <span aria-hidden="true">☕</span>
+      <span>Ce mercredi 9 décembre</span>
+    </div>
+    <div class="actions" id="actions">
+      <button class="yes" id="yes" type="button">Oui, avec plaisir !</button>
+      <button class="no" id="no" type="button">Non, merci</button>
+    </div>
+  </section>
 
-    <!-- P3 Canvas Animation + Web Audio Menu Sound Effects -->
-    <script>
-        // Web Audio API Synth for Authentic P3 Menu Sound FX
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  <!-- Étape 2 : les détails -->
+  <section class="step" id="details" hidden>
+    <h2>Tu as dit oui, je suis aux anges.</h2>
+    <p class="lead">Dis-moi ce qui te ferait envie, je m’occupe du reste.</p>
 
-        function playP3Beep(freq = 580, type = 'sine') {
-            if (audioCtx.state === 'suspended') { audioCtx.resume(); }
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + 0.08);
-            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.08);
-        }
+    <fieldset>
+      <legend>Pour quoi faire ?</legend>
+      <div class="chips" id="what">
+        <label class="chip"><input type="radio" name="what" value="une balade en ville"><span>Une balade en ville</span></label>
+        <label class="chip"><input type="radio" name="what" value="un café"><span>Un café</span></label>
+        <label class="chip"><input type="radio" name="what" value="une balade en ville et un café" checked><span>Les deux</span></label>
+      </div>
+    </fieldset>
 
-        // Tab Switcher Function
-        function switchTab(tabId, btn) {
-            playP3Beep(650, 'triangle');
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.cmd-btn').forEach(el => el.classList.remove('active'));
-            
-            document.getElementById('tab-' + tabId).classList.add('active');
-            btn.classList.add('active');
-        }
+    <fieldset>
+      <legend>À quelle heure ?</legend>
+      <div class="chips" id="time">
+        <label class="chip"><input type="radio" name="time" value="15h"><span>15h</span></label>
+        <label class="chip"><input type="radio" name="time" value="16h" checked><span>16h</span></label>
+        <label class="chip"><input type="radio" name="time" value="17h"><span>17h</span></label>
+      </div>
+    </fieldset>
 
-        // Add sound hover effect to buttons
-        document.querySelectorAll('.cmd-btn, .repo-btn, .p3-action-btn').forEach(btn => {
-            btn.addEventListener('mouseenter', () => playP3Beep(420, 'sine'));
-        });
+    <div class="send">
+      <a class="btn yes" id="send" href="#">Confirmer notre rendez-vous</a>
+      <p class="small">Un clic et ta réponse m’arrive par message.</p>
+    </div>
+  </section>
 
-        // Dark Hour Background Canvas Animation
-        const canvas = document.getElementById('p3-canvas');
-        const ctx = canvas.getContext('2d');
-        let width, height, particles = [];
+</main>
 
-        function resize() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resize);
-        resize();
+<script>
+  // ——— À personnaliser ———
+  const PRENOM_DE_TA_COPINE = "Salomé";      
+  const TON_NUMERO = "";
+  // ————————————————————————
 
-        class SoulParticle {
-            constructor() { this.reset(); }
-            reset() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.size = Math.random() * 3 + 0.8;
-                this.speedY = -(Math.random() * 1.2 + 0.3);
-                this.speedX = (Math.random() - 0.5) * 0.4;
-                this.opacity = Math.random() * 0.8 + 0.2;
-            }
-            update() {
-                this.y += this.speedY;
-                this.x += this.speedX;
-                if (this.y < 0) { this.reset(); this.y = height; }
-            }
-            draw() {
-                ctx.fillStyle = `rgba(0, 240, 255, ${this.opacity})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
+  const $ = (s) => document.querySelector(s);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        for (let i = 0; i < 90; i++) { particles.push(new SoulParticle()); }
+  if (PRENOM_DE_TA_COPINE) {
+    $("h1").innerHTML = PRENOM_DE_TA_COPINE + ", j’ai une <em>question</em> pour toi…";
+  }
 
-        function animate() {
-            ctx.clearRect(0, 0, width, height);
-            let grad = ctx.createLinearGradient(0, 0, width, height);
-            grad.addColorStop(0, '#010814');
-            grad.addColorStop(0.5, '#031836');
-            grad.addColorStop(1, '#01050f');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, width, height);
+  // Cœurs flottants
+  if (!reduce) {
+    const box = $("#hearts");
+    for (let i = 0; i < 16; i++) {
+      const h = document.createElement("span");
+      h.textContent = "♥";
+      h.style.left = Math.random() * 100 + "%";
+      h.style.fontSize = (0.8 + Math.random() * 1.4) + "rem";
+      h.style.animationDuration = (9 + Math.random() * 10) + "s";
+      h.style.animationDelay = (Math.random() * 12) + "s";
+      box.appendChild(h);
+    }
+  }
 
-            particles.forEach(p => { p.update(); p.draw(); });
-            requestAnimationFrame(animate);
-        }
-        animate();
-    </script>
+  // Le bouton « Non » s’échappe
+  const no = $("#no"), yes = $("#yes");
+  const taunts = ["Non, merci", "Tu es sûre ?", "Réfléchis bien…", "Vraiment ?", "Allez, dis oui !", "Essaie encore 😉"];
+  let tries = 0, scale = 1;
+
+  function dodge(e) {
+    if (e) e.preventDefault();
+    tries++;
+    no.textContent = taunts[Math.min(tries, taunts.length - 1)];
+    scale = Math.min(scale + 0.12, 1.9);
+    yes.style.transform = "scale(" + scale + ")";
+    yes.style.margin = (scale * 0.35) + "rem";
+
+    no.classList.add("run");
+    const w = no.offsetWidth, h = no.offsetHeight;
+    const maxX = window.innerWidth - w - 16, maxY = window.innerHeight - h - 16;
+    no.style.left = Math.max(8, Math.random() * maxX) + "px";
+    no.style.top = Math.max(8, Math.random() * maxY) + "px";
+  }
+  no.addEventListener("pointerenter", dodge);
+  no.addEventListener("pointerdown", dodge);
+  no.addEventListener("click", dodge);
+  no.addEventListener("focus", dodge);
+
+  // Confettis de cœurs
+  function confetti() {
+    if (reduce) return;
+    const colors = ["#ff8fa3", "#ffd2a8", "#ff6b8b", "#fff3ee"];
+    for (let i = 0; i < 60; i++) {
+      const c = document.createElement("span");
+      c.className = "confetti";
+      c.textContent = Math.random() > .4 ? "♥" : "✦";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.color = colors[i % colors.length];
+      c.style.fontSize = (0.9 + Math.random() * 1.4) + "rem";
+      c.style.animationDuration = (2.2 + Math.random() * 2.4) + "s";
+      c.style.animationDelay = (Math.random() * .8) + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+
+  // Oui !
+  yes.addEventListener("click", () => {
+    no.classList.remove("run");
+    confetti();
+    $("#ask").hidden = true;
+    $("#details").hidden = false;
+    $("#details h2").setAttribute("tabindex", "-1");
+    $("#details h2").focus({ preventScroll: true });
+  });
+
+  // Envoi de la réponse par SMS
+  $("#send").addEventListener("click", (e) => {
+    const what = document.querySelector('input[name="what"]:checked').value;
+    const time = document.querySelector('input[name="time"]:checked').value;
+    const msg = "Oui ! 💕 Rendez-vous mercredi 9 décembre à " + time + " pour " + what + ". J’ai hâte !";
+    e.currentTarget.href = "sms:" + TON_NUMERO + "?&body=" + encodeURIComponent(msg);
+    confetti();
+  });
+</script>
 </body>
 </html>
